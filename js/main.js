@@ -357,6 +357,24 @@
     if (el) el.textContent = String(new Date().getFullYear());
   }
 
+  /* ------------------------------------------------------------------------
+     9. Load the map only when requested (avoids third-party requests on load)
+     ------------------------------------------------------------------------ */
+  function initMapLoad() {
+    var btn = document.getElementById('load-map');
+    var wrap = document.getElementById('map-wrap');
+    if (!btn || !wrap) return;
+    btn.addEventListener('click', function () {
+      var iframe = document.createElement('iframe');
+      iframe.title = 'Map of National Forensic Sciences University, Gandhinagar';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups');
+      iframe.src = btn.getAttribute('data-map-src');
+      wrap.replaceChildren(iframe);
+    });
+  }
+
   initHeader();
   initActiveNav();
   initDotWaves();
@@ -364,4 +382,5 @@
   initPublications();
   initContactForm();
   initYear();
+  initMapLoad();
 })();
